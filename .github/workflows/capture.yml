@@ -1,0 +1,40 @@
+name: capture
+
+on:
+  schedule:
+    - cron: "17 23 * * *"  # daily, 20:17 in Argentina
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: capture
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: pytest -p no:cacheprovider
+      - name: Rebuild the database from the committed text copy
+        run: if [ -f store/vintages.sql ]; then python -m vintages restore; fi
+      - name: Capture
+        id: capture
+        continue-on-error: true  # keep whatever was captured if one source fails
+        run: python -m vintages capture
+      - name: Commit
+        run: |
+          python -m vintages dump
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add store/vintages.sql
+          git diff --cached --quiet || (git commit -m "capture $(date -u +%F)" && git push)
+      - name: Report a failed source
+        if: steps.capture.outcome == 'failure'
+        run: exit 1
