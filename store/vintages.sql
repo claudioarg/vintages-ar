@@ -16,6 +16,8 @@ INSERT INTO "captures" VALUES('bcra','2026-12-11T23:23:17Z',4,0,0);
 INSERT INTO "captures" VALUES('indec','2026-12-11T23:23:20Z',0,0,0);
 INSERT INTO "captures" VALUES('bcra','2026-12-12T23:21:25Z',0,0,0);
 INSERT INTO "captures" VALUES('indec','2026-12-12T23:22:03Z',0,0,0);
+INSERT INTO "captures" VALUES('bcra','2026-12-13T23:22:01Z',0,0,0);
+INSERT INTO "captures" VALUES('indec','2026-12-13T23:22:03Z',0,0,0);
 CREATE TABLE observations (
     series_id TEXT NOT NULL, obs_date TEXT NOT NULL, captured_at TEXT NOT NULL, value REAL,
     PRIMARY KEY (series_id, obs_date, captured_at));
