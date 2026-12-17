@@ -24,6 +24,8 @@ INSERT INTO "captures" VALUES('bcra','2026-12-15T23:23:12Z',68,0,0);
 INSERT INTO "captures" VALUES('indec','2026-12-15T23:23:14Z',126,0,0);
 INSERT INTO "captures" VALUES('bcra','2026-12-16T23:20:27Z',4,0,0);
 INSERT INTO "captures" VALUES('indec','2026-12-16T23:20:29Z',0,0,0);
+INSERT INTO "captures" VALUES('bcra','2026-12-17T23:20:23Z',4,0,0);
+INSERT INTO "captures" VALUES('indec','2026-12-17T23:20:25Z',0,0,0);
 CREATE TABLE observations (
     series_id TEXT NOT NULL, obs_date TEXT NOT NULL, captured_at TEXT NOT NULL, value REAL,
     PRIMARY KEY (series_id, obs_date, captured_at));
@@ -58330,6 +58332,10 @@ INSERT INTO "observations" VALUES('bcra.1','2026-12-14','2026-12-16T23:20:27Z',4
 INSERT INTO "observations" VALUES('bcra.15','2026-12-14','2026-12-16T23:20:27Z',52219994.0);
 INSERT INTO "observations" VALUES('bcra.5','2026-12-16','2026-12-16T23:20:27Z',1620.6107);
 INSERT INTO "observations" VALUES('bcra.7','2026-12-15','2026-12-16T23:20:27Z',23.6875);
+INSERT INTO "observations" VALUES('bcra.1','2026-12-15','2026-12-17T23:20:23Z',50127.0);
+INSERT INTO "observations" VALUES('bcra.15','2026-12-15','2026-12-17T23:20:23Z',52506360.0);
+INSERT INTO "observations" VALUES('bcra.5','2026-12-17','2026-12-17T23:20:23Z',1617.6793);
+INSERT INTO "observations" VALUES('bcra.7','2026-12-16','2026-12-17T23:20:23Z',23.9375);
 CREATE TABLE series (id TEXT PRIMARY KEY, source TEXT NOT NULL, title TEXT NOT NULL);
 INSERT INTO "series" VALUES('bcra.1','bcra','Reservas internacionales (En millones de USD)');
 INSERT INTO "series" VALUES('bcra.5','bcra','Tipo de cambio mayorista de referencia (Pesos argentinos por dólar estadounidense)');
